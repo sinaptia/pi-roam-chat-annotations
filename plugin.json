@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "name": "patricio.chat-annotations",
+  "title": "Chat annotations",
+  "description": "Select part of an answer and quote it in your draft to comment on it.",
+  "icon": "comment",
+  "requires": ["pi.transcript"]
+}
