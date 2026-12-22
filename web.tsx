@@ -1,9 +1,10 @@
 import { Composer } from "@earendil-works/elanor-react";
 import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { createPortal } from "@earendil-works/pi-roam/v1/web";
+import { createPortal, ReplyIcon } from "@earendil-works/pi-roam/v1/web";
 import { composerPart, type ComposerButtonProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect, useRef, useState } from "react";
-import { quote } from "./quote.ts";
+import styles from "./quote.module.css";
+import { quote, type QuoteChip } from "./quote.ts";
 
 const answerSelector = 'article[data-transcript-answer="final"]';
 
@@ -30,11 +31,11 @@ function selected(conversation: string, marker: HTMLElement) {
   const rect = rects[selection.focusNode === range.startContainer && selection.focusOffset === range.startOffset ? 0 : rects.length - 1];
   if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) return;
   return { text, left: Math.max(8, Math.min(window.innerWidth - 110, rect.right - 50)),
-    top: rect.bottom + 46 < window.innerHeight ? rect.bottom + 7 : Math.max(8, rect.top - 41) };
+    top: rect.bottom + 48 < window.innerHeight ? rect.bottom + 7 : Math.max(8, rect.top - 47) };
 }
 
 function Annotate({ where: { conversation }, focus }: ComposerButtonProps) {
-  const composer = Composer.useActions<ReturnType<typeof quote>>();
+  const composer = Composer.useActions<QuoteChip>();
   const marker = useRef<HTMLSpanElement>(null);
   const [pick, setPick] = useState<ReturnType<typeof selected>>();
   useEffect(() => {
@@ -64,21 +65,22 @@ function Annotate({ where: { conversation }, focus }: ComposerButtonProps) {
   return <>
     <span hidden ref={marker} data-annotation-for={conversation} />
     {pick && createPortal(
-      <button type="button" title="Quote this selection in your draft"
-        style={{position: "fixed", zIndex: 10000, top: pick.top, left: pick.left, width: 102, height: 34,
-          background: "#27272a", color: "white", border: "1px solid #55555b", borderRadius: 10,
-          boxShadow: "0 3px 12px #0003", cursor: "pointer", font: "600 13px system-ui"}}
+      <div className={styles.popup} style={{ top: pick.top, left: pick.left }}>
+        <button type="button" className={styles.item} aria-label="Quote selection"
         onPointerDown={e => e.preventDefault()} onMouseDown={e => e.preventDefault()}
         onClick={() => {
           if (!marker.current || selected(conversation, marker.current)?.text !== pick.text) return;
           document.getSelection()?.removeAllRanges();
           setPick(undefined);
-          composer.insert([quote(pick.text), "\n"], { startLine: true });
+          composer.insert(quote(pick.text), { startLine: true });
           focus();
-        }}>Annotate</button>, document.body)}
+        }}>
+          <ReplyIcon /> Quote
+        </button>
+      </div>, document.body)}
   </>;
 }
 
 export default defineFacet((_host, self) => {
-  composerPart(self, { slot: "footer", part: "patricio.chat-annotations.selection", component: Annotate });
+  composerPart(self, { slot: "footer", part: "sinaptia.chat-annotations.selection", component: Annotate });
 });

@@ -1,0 +1,31 @@
+/* Elanor menu surface and item, without a menu's focus transfer. */
+.popup {
+  position: fixed;
+  z-index: var(--semantic-number-layer-floating);
+  box-sizing: border-box;
+  width: 102px;
+  padding: calc(var(--semantic-dimension-space-padding-x-small) - var(--semantic-dimension-border-width-default));
+  background: var(--semantic-color-background-surface);
+  border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-edge);
+  border-radius: var(--semantic-dimension-radius-small);
+  box-shadow: var(--semantic-shadow-popup);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--semantic-dimension-space-control-padding-inline-x-small);
+  padding: var(--semantic-dimension-space-control-padding-block-small) var(--semantic-dimension-space-control-padding-inline-x-small);
+  border: 0;
+  border-radius: var(--semantic-dimension-radius-small);
+  background: var(--semantic-color-background-fill-ghost-neutral);
+  color: var(--semantic-color-text-primary);
+  font: var(--semantic-typography-ui-secondary);
+  user-select: none;
+  cursor: pointer;
+}
+
+.item:hover, .item:focus-visible {
+  background: var(--semantic-color-background-fill-secondary-hover);
+}
